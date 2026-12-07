@@ -1,0 +1,25 @@
+{
+  "name": "rocketseat_api_refund",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Renato007/Rocketseat_API_Refund.git"
+  },
+  "keywords": [],
+  "author": "Renato Soares",
+  "license": "ISC",
+  "description": "API para solicitação de reembolso de compras",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
