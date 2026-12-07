@@ -1,0 +1,42 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: API REfund
+meta:
+  id: wrk_5cc720fcba11443db3c0f0a09955dbde
+  created: 1796671247529
+  modified: 1796671247529
+  description: ""
+collection:
+  - url: "{{ _.BASE_URL }}"
+    name: New Request
+    meta:
+      id: req_08cc2a3520254804ac1f4f6b07a7afb0
+      created: 1796671512954
+      modified: 1796671517463
+      isPrivate: false
+      description: ""
+      sortKey: -1796671512954
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_620367b7839bc8c3bf47e0bf0ac76d680d9cc9a6
+    created: 1796671247540
+    modified: 1796671247540
+environments:
+  name: dev
+  meta:
+    id: env_620367b7839bc8c3bf47e0bf0ac76d680d9cc9a6
+    created: 1796671247534
+    modified: 1796671478589
+    isPrivate: false
+  data:
+    BASE_URL: http://localhost:3333
