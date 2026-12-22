@@ -1,5 +1,8 @@
 import { Request, Response } from "express";
+import { prisma } from "@/database/prisma";
 import { z } from "zod";
+
+import { AppError } from "@/utils/AppError";
 
 const CategoriesEnum = z.enum([
   "food",
@@ -22,7 +25,22 @@ class RefundsController {
     });
 
     const { name, category, amount, filename } = bodySchema.parse(request.body);
-    response.json({ message: "ok" });
+
+    //conferir se o usuário existe e está autorizado
+    if (!request.user?.id) {
+    throw new AppError("Unauthorized", 401)
+    }
+
+    const refund = await prisma.refunds.create({
+      data: {
+        name,
+        category,
+        amount,
+        filename,
+        userId: request.user.id,
+      },
+    });
+    response.status(201).json(refund);
   }
 }
 
