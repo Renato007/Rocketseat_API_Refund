@@ -2,39 +2,140 @@ type: collection.insomnia.rest/5.0
 schema_version: "5.1"
 name: API REfund
 meta:
-  id: wrk_5cc720fcba11443db3c0f0a09955dbde
-  created: 1796671247529
-  modified: 1796671247529
+  id: wrk_1fdde62b82cc4658abdccc1652b4cead
+  created: 1797938164048
+  modified: 1797938164048
   description: ""
 collection:
-  - url: "{{ _.BASE_URL }}"
-    name: New Request
+  - name: sessions
     meta:
-      id: req_08cc2a3520254804ac1f4f6b07a7afb0
-      created: 1796671512954
-      modified: 1796671517463
-      isPrivate: false
+      id: fld_2c0bfb73beb04ae7bf67e9553e5345ac
+      created: 1797938197222
+      modified: 1797938467175
+      sortKey: -1797938197222
       description: ""
-      sortKey: -1796671512954
-    method: GET
-    settings:
-      renderRequestBody: true
-      encodeUrl: true
-      followRedirects: global
-      cookies:
-        send: true
-        store: true
-      rebuildPath: true
+    children:
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: CREATE
+        meta:
+          id: req_61b02e68a8c643ab9ebb94fc2a57eb05
+          created: 1796671512954
+          modified: 1797944835456
+          isPrivate: false
+          description: ""
+          sortKey: -1797938439659
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"email":"rodrigo@gmail.com",
+            	"password": "123456"
+            	
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: sessions
+    environmentPropertyOrder:
+      "&":
+        - RESOURCE
+  - name: Users
+    meta:
+      id: fld_00a534e1ec12428c89ae5daa783f2242
+      created: 1797938208023
+      modified: 1797938266168
+      sortKey: -1797938208023
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}/{{ _.RECURSE }}"
+        name: CREATE
+        meta:
+          id: req_79d787933a6c41ea982f413e6e6edbaa
+          created: 1797938281946
+          modified: 1797944841016
+          isPrivate: false
+          description: ""
+          sortKey: -1797938281946
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"name":"Rodrigo",
+            	"email": "rodrigo@gmail.com",
+            	"password": "123456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RECURSE: users
+    environmentPropertyOrder:
+      "&":
+        - RECURSE
+  - name: refunds
+    meta:
+      id: fld_4b69acc24d714eef99bc5e094894ccea
+      created: 1797943573682
+      modified: 1797943585071
+      sortKey: -1794578047576.5
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: CREATE
+        meta:
+          id: req_0c1f784006664dd6b08340c56526c37b
+          created: 1797943573682
+          modified: 1797945024965
+          isPrivate: false
+          description: ""
+          sortKey: -1797938439659
+        method: POST
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_61b02e68a8c643ab9ebb94fc2a57eb05',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+    environment:
+      RESOURCE: refunds
+    environmentPropertyOrder:
+      "&":
+        - RESOURCE
 cookieJar:
   name: Default Jar
   meta:
-    id: jar_620367b7839bc8c3bf47e0bf0ac76d680d9cc9a6
+    id: jar_c2dd901743a541afaea287084a1dd5bb
     created: 1796671247540
     modified: 1796671247540
 environments:
   name: dev
   meta:
-    id: env_620367b7839bc8c3bf47e0bf0ac76d680d9cc9a6
+    id: env_d76fc7d0335945bc947e093c9c2d626f
     created: 1796671247534
     modified: 1796671478589
     isPrivate: false
