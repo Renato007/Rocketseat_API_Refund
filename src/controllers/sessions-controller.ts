@@ -1,8 +1,10 @@
 import { Request, Response } from "express";
-import { prisma } from "@/database/prisma";
-import { z } from "zod";
 import { AppError } from "@/utils/AppError";
+import { authConfig } from "@/configs/auth";
+import { prisma } from "@/database/prisma";
+import { sign, sing } from "jsonwebtoken";
 import { compare } from "bcrypt";
+import { z } from "zod";
 class SessionsController {
   async create(request: Request, response: Response) {
     const bodySchema = z.object({
@@ -23,7 +25,17 @@ class SessionsController {
       throw new AppError("E-mail - ou senha inválido", 401);
     }
 
-    response.json({ email, password });
+    const {secret, expiresIn} = authConfig.jwt
+
+    const token = sign({role: user.role}, secret,{
+      subject: user.id,
+      expiresIn
+    })
+
+    // evitar o retorno da senha do usuário
+    const { password: _, ...userWithoutPassowrd} = user
+
+    response.json({ token, user: userWithoutPassowrd });
   }
 }
 
