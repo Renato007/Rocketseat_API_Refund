@@ -20,7 +20,7 @@ collection:
         meta:
           id: req_61b02e68a8c643ab9ebb94fc2a57eb05
           created: 1796671512954
-          modified: 1797944835456
+          modified: 1798477904336
           isPrivate: false
           description: ""
           sortKey: -1797938439659
@@ -104,13 +104,97 @@ collection:
         meta:
           id: req_0c1f784006664dd6b08340c56526c37b
           created: 1797943573682
-          modified: 1797945024965
+          modified: 1798477871381
           isPrivate: false
           description: ""
           sortKey: -1797938439659
         method: POST
+        body:
+          mimeType: application/json
+          text: |
+            {
+            	"name": "Uber para palestra",
+            	"category": "transport",
+            	"amount": 150.70,
+            	"filename": "12345678912345678.png"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
         authentication:
           type: bearer
+          token: "{% response 'body', 'req_61b02e68a8c643ab9ebb94fc2a57eb05',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}"
+        name: INDEX
+        meta:
+          id: req_7769516f030a42e3a530e8d6bbd2ad5e
+          created: 1798476374252
+          modified: 1798572148103
+          isPrivate: false
+          description: ""
+          sortKey: -1797938439759
+        method: GET
+        parameters:
+          - name: name
+            value: Renato
+            description: ""
+            disabled: false
+          - name: perPage
+            value: "10"
+            description: ""
+            disabled: false
+          - name: page
+            value: "1"
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          disabled: false
+          token: "{% response 'body', 'req_61b02e68a8c643ab9ebb94fc2a57eb05',
+            'b64::JC50b2tlbg==::46b', 'always', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.BASE_URL }}/{{ _.RESOURCE }}/7f879fdd-cf2c-4977-a670-8647d6c12ecf"
+        name: Show
+        meta:
+          id: req_7da54df0112f4293b2cb39d42874cd06
+          created: 1798572560649
+          modified: 1798572716446
+          isPrivate: false
+          description: ""
+          sortKey: -1797938439709
+        method: GET
+        parameters:
+          - name: name
+            value: Renato
+            description: ""
+            disabled: true
+          - name: perPage
+            value: "10"
+            description: ""
+            disabled: true
+          - name: page
+            value: "1"
+            description: ""
+            disabled: true
+        authentication:
+          type: bearer
+          disabled: false
           token: "{% response 'body', 'req_61b02e68a8c643ab9ebb94fc2a57eb05',
             'b64::JC50b2tlbg==::46b', 'always', 60 %}"
         settings:
